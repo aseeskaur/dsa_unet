@@ -328,7 +328,7 @@ optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 save_dir = Path("/home/akaur101/data/f25/unet/unet_models/")
 
 # Training variables
-epochs = 500
+best_epoch = 0
 patience_level = 25
 epochs_no_improve = 0
 best_val_loss = float('inf')
@@ -395,12 +395,13 @@ for epoch in range(1000):
         epochs_no_improve += 1
         print(f"No improvement for {epochs_no_improve} epochs\n")
 
-    if epoch + 1 > epochs and epochs_no_improve >= patience:
+    if epoch + 1 > epochs and epochs_no_improve >= patience_level:
         print(f"Early stopping at epoch {epoch + 1}")
         break
 
 
 print(f"Training completed. Best validation loss: {best_val_loss:.4f} at epoch {best_epoch}")
+print(f"Total epochs trained: {len(train_losses)}")
 
 # Plot losses
 plt.figure(figsize=(10, 6))
