@@ -5,6 +5,7 @@ import torch.optim as optim
 import torch.nn.functional as F
 import matplotlib.pyplot as plt
 import pdb
+import os
 
 import torch
 import torchvision
@@ -34,9 +35,6 @@ epochs = int(sys.argv[2])
 
 image_dir = Path(sys.argv[3])
 mask_dir = Path(sys.argv[4])
-
-
-fold = 0
 
 train_image_names = {}
 test_image_names = {}
@@ -326,6 +324,7 @@ criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
 
 save_dir = Path("/home/akaur101/data/f25/unet/unet_models/")
+save_dir.mkdir(parents=True, exist_ok=True)
 
 # Training variables
 best_epoch = 0
@@ -390,6 +389,8 @@ for epoch in range(1000):
         best_model_path = save_dir/ f'best_model_dsa_unet_{fold}_dsa_paper.pth'
         torch.save(model.state_dict(), best_model_path)
         print(f"New best model saved at epoch {epoch+1} with val loss: {val_loss:.4f}")
+        print(f"Saved to: {best_model_path}")
+        print(f"File exists: {best_model_path.exists()}")
 
     else:
         epochs_no_improve += 1
